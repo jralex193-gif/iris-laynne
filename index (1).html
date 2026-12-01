@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d25">
+<title>Uma surpresa para Iris Laynne 💜</title>
+<style>
+:root{--bg:#160d25;--panel:#241536;--pink:#ff78b7;--lilac:#c6a2ff;--cream:#fff1fa;--muted:#d7c4e7;--green:#9df2c1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#432253 0,#160d25 55%);color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+main{width:min(900px,100%);margin:auto;padding:26px 18px 50px}
+.hero{text-align:center;padding:34px 18px 28px}
+.pixel{font-family:monospace;letter-spacing:2px;text-shadow:3px 3px 0 #7c3d91}
+h1{font-size:clamp(2.1rem,8vw,4.2rem);margin:10px 0;color:#ffd5eb}
+.subtitle{color:var(--muted);font-size:1.05rem;line-height:1.6;max-width:580px;margin:0 auto}
+.heart{font-size:36px;display:inline-block;animation:beat 1.1s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.panel{background:linear-gradient(145deg,#2d1b40,#21132f);border:2px solid #68427c;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 12px 30px #09051066}
+h2{margin:0 0 12px;color:#ffc1df}
+.note{font-size:1.05rem;line-height:1.8;color:#f8eafa}
+.game-wrap{background:#120b1d;border:3px solid #8c5aa3;border-radius:16px;padding:12px;box-shadow:inset 0 0 0 3px #342044}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#e9d8ff;font-family:monospace;font-size:.95rem;padding:4px 2px 12px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#2c1940;border-radius:8px}
+.game-controls{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(135deg,#ff83bd,#c28cff);color:#281336;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 0 #784c91;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #784c91}
+button.secondary{background:#49315d;color:#fff0fb;box-shadow:0 4px 0 #291b37}
+.instructions{text-align:center;color:var(--muted);font-size:.93rem;line-height:1.6}
+.progress{height:13px;background:#3b294b;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff83bd,#c6a2ff);transition:width .25s}
+.hidden{display:none}
+.unlocked{border:2px dashed var(--pink);background:#351c3d;border-radius:14px;padding:18px;text-align:center;margin-top:16px;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+footer{text-align:center;color:#bda8ce;font-size:.85rem;padding:22px}
+.sparkle{color:#ffd5eb}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}
+.calendar-head button{padding:9px 13px;font-size:.9rem}
+.month-name{font-family:monospace;color:#ffd5eb;font-weight:800;text-align:center}
+.weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.weekdays div{font: .8rem monospace;color:#cdb4e0;padding:6px 0}
+.day{min-height:42px;border-radius:10px;background:#352345;color:#f8eafa;display:flex;align-items:center;justify-content:center;font-weight:700;position:relative;border:1px solid #543765}
+.day.empty{background:transparent;border-color:transparent}
+.day.trained{background:#6c315d;border-color:#ff83bd;color:#fff}
+.day.trained::after{content:"♥";position:absolute;font-size:10px;right:4px;bottom:1px;color:#ffb4d7}
+.day.today{outline:2px solid #c6a2ff;outline-offset:1px}
+.calendar-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-top:13px}
+.calendar-legend span{display:flex;align-items:center;gap:6px}
+.legend-dot{width:12px;height:12px;border-radius:4px;background:#6c315d;border:1px solid #ff83bd}
+.calendar-summary{text-align:center;color:#f6d6ec;margin:14px 0 0;font-weight:700}\n.week-day{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#352345;border:1px solid #543765;border-radius:12px;padding:10px;color:#f8eafa;font-size:.9rem}\n.week-day button{padding:7px 10px;font-size:.9rem;min-width:42px}\n.week-day.done{border-color:#ff83bd;background:#613052}
+@media(min-width:700px){.panel{padding:28px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="heart">💜</div>
+    <div class="pixel" style="color:#d9b5ff">UMA SURPRESA ESPECIAL</div>
+    <h1>Oi, Iris Laynne!</h1>
+    <p class="subtitle">Preparei um cantinho na internet só para você. Tem carinho, diversão e uma missão especial esperando por você. ✨</p>
+  </header>
+
+  <section class="panel">
+    <h2>💌 Um recadinho</h2>
+    <p class="note">Iris, às vezes uma pessoa chega e deixa os dias um pouquinho mais bonitos, mesmo sem perceber. Queria te lembrar que você é especial e merece muitos motivos para sorrir. Espero que essa pequena surpresa consiga arrancar pelo menos um sorriso seu. 💗</p>
+    <p class="note" style="text-align:right;margin-bottom:0">— Alguém que quis fazer algo diferente para você</p>
+  </section>
+
+  <section class="panel">
+    <h2>🎮 Missão: treino do coração</h2>
+    <p class="instructions">Entre na academia pixelada, complete 10 repetições e descubra sua recompensa. Cada toque conta como uma repetição!</p>
+    <div class="game-wrap">
+      <div class="hud"><span>PLAYER: IRIS</span><span>FASE: <b id="phaseNum">1</b>/5</span><span>REPS: <b id="reps">0</b>/10</span><span>♥ <b id="score">0</b></span></div>
+      <h3 id="exerciseName" class="pixel" style="text-align:center;color:#ffd5eb;margin:8px 0">🍑 FASE 1 — GLÚTEOS</h3>
+      <p class="instructions" id="exerciseDesc">Complete 10 repetições para passar de fase!</p>
+      <canvas id="game" width="640" height="300" aria-label="Joguinho pixel art de academia"></canvas>
+      <div class="progress"><span id="bar"></span></div>
+      <div class="game-controls">
+        <button id="train">🏋️ Fazer uma repetição</button>
+        <button class="secondary" id="reset">↻ Recomeçar</button>
+      </div>
+      <p class="instructions" id="status" aria-live="polite">A academia está aberta! Bora começar, Iris?</p>
+      <div class="unlocked hidden" id="phaseComplete">
+        <div style="font-size:2rem">🏆 💖 🏆</div>
+        <h2 id="phaseMessage">FASE CONCLUÍDA!</h2>
+        <p class="note" id="phaseNote">Mandou muito bem, Iris!</p>
+        <button id="nextPhase">Desbloquear próxima fase ➜</button>
+      </div>
+      <div class="unlocked hidden" id="reward">
+        <div style="font-size:2rem">🏆 💖 🏆</div>
+        <h2>VOCÊ COMPLETOU TODAS AS FASES!</h2>
+        <p class="note">Iris, você zerou o desafio! Sua recompensa é um lembrete: continue sendo essa pessoa incrível e nunca perca esse brilho. 💗</p>
+        <div class="pixel sparkle">+ 500 PONTOS DE CARINHO</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="panel">
+    <h2>🗓️ Agenda semanal de treinos</h2>
+    <p class="instructions">Veja os dias desta semana. Quando Iris treinar, o dia ganha um coração. Também dá para marcar ou desmarcar manualmente. 💗</p>
+    <div id="weekAgenda" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px"></div>
+    <p class="calendar-summary" id="weekSummary">0 dias treinados nesta semana</p>
+  </section>
+  <section class="panel">
+    <h2>📅 Calendário de treinos da Iris</h2>
+    <p class="instructions">Cada dia em que você fizer pelo menos uma repetição no joguinho ganha um coração no calendário. Seu progresso fica guardado neste navegador! 💗</p>
+    <div class="calendar-head">
+      <button class="secondary" id="prevMonth" aria-label="Mês anterior">←</button>
+      <div class="month-name" id="monthLabel" aria-live="polite"></div>
+      <button class="secondary" id="nextMonth" aria-label="Próximo mês">→</button>
+    </div>
+    <div class="weekdays">
+      <div>DOM</div><div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div><div>SÁB</div>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <div class="calendar-legend">
+      <span><i class="legend-dot"></i> Dia de treino</span>
+      <span>💜 Hoje</span>
+    </div>
+    <p class="calendar-summary" id="calendarSummary" aria-live="polite">0 dias de treino neste mês</p>
+  </section>
+  <footer>Feito com carinho, em pixels e muitos corações. <span class="sparkle">♥</span></footer>
+</main>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const repsEl=document.getElementById('reps'),scoreEl=document.getElementById('score'),bar=document.getElementById('bar'),statusEl=document.getElementById('status'),reward=document.getElementById('reward');
+const phaseComplete=document.getElementById('phaseComplete');
+const exercises=[
+ {name:'🍑 FASE 1 — GLÚTEOS',desc:'Agachamentos pixelados: complete 10 repetições!',note:'Glúteos concluídos! Partiu fortalecer a parte de cima!'},
+ {name:'💪 FASE 2 — SUPERIOR',desc:'Treino de braços e ombros: complete 10 repetições!',note:'Treino superior concluído! Agora é dia de pernas!'},
+ {name:'🦵 FASE 3 — PERNAS',desc:'Hora de fortalecer as pernas: complete 10 repetições!',note:'Pernas concluídas! Vamos acelerar um pouquinho!'},
+ {name:'🏃 FASE 4 — CARDIO',desc:'Desafio cardio: complete 10 movimentos!',note:'Cardio concluído! Só falta a última etapa!'},
+ {name:'✨ FASE 5 — ABDÔMEN',desc:'Última missão: complete 10 repetições e vença o desafio!',note:'Você venceu todas as etapas!'}
+];
+let reps=0,pose=0,phase=0,totalScore=0;
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function draw(){
+ rect(0,0,640,300,'#2b193d');
+ for(let x=0;x<640;x+=32){rect(x,0,1,220,'#38224b')}
+ rect(0,220,640,80,'#56365c');rect(0,220,640,5,'#9b648f');
+ rect(34,35,150,72,'#4a2b5c');rect(42,43,134,56,'#241631');rect(55,56,108,7,'#ff83bd');rect(55,72,76,6,'#c6a2ff');
+ rect(470,38,112,68,'#4a2b5c');rect(478,46,96,52,'#241631');rect(492,57,68,7,'#9df2c1');rect(492,73,48,6,'#c6a2ff');
+ rect(405,204,10,24,'#c6a2ff');rect(390,198,40,8,'#ff83bd');rect(390,226,40,8,'#ff83bd');
+ rect(220,237,200,12,'#b35b9a');rect(220,249,200,4,'#713d77');
+ rect(292,105,54,52,'#f5c6a8');rect(284,99,62,18,'#5b315d');rect(280,112,15,34,'#5b315d');rect(338,112,12,30,'#5b315d');
+ rect(303,124,6,6,'#382044');rect(329,124,6,6,'#382044');rect(311,140,16,4,'#d66d91');
+ rect(286,158,70,55,'#ff83bd');rect(279,164,12,42,'#f5c6a8');rect(351,164,12,42,'#f5c6a8');
+ rect(294,210,22,30,'#c6a2ff');rect(328,210,22,30,'#c6a2ff');
+ rect(288,237,30,9,'#f5c6a8');rect(326,237,30,9,'#f5c6a8');
+ const by=pose?75:95;
+ rect(250,by,140,8,'#e8d7f5');rect(240,by-12,12,32,'#ff83bd');rect(228,by-17,12,42,'#c6a2ff');rect(390,by-12,12,32,'#ff83bd');rect(402,by-17,12,42,'#c6a2ff');
+ ctx.font='20px monospace';ctx.fillText('♥',200,150);ctx.fillText('✦',430,145);ctx.fillText('♥',455,185);
+ if(pose){ctx.font='22px monospace';ctx.fillStyle='#ffd5eb';ctx.fillText('✨',350,70)}
+}
+function update(){
+ repsEl.textContent=reps;scoreEl.textContent=totalScore;bar.style.width=(reps*10)+'%';
+ document.getElementById('phaseNum').textContent=phase+1;
+ document.getElementById('exerciseName').textContent=exercises[phase].name;
+ document.getElementById('exerciseDesc').textContent=exercises[phase].desc;
+}
+document.getElementById('train').addEventListener('click',()=>{
+ if(reps>=10)return;
+ reps++;totalScore+=10;if(reps===1)saveTrainingDay();pose=1;draw();update();
+ statusEl.textContent=reps<10?['Boa! Você consegue! 💪','Mandou bem, Iris! ✨','Mais uma! Tá quase! 💗'][reps%3]:'';
+ if(reps===10){
+   document.getElementById('train').disabled=true;
+   phaseComplete.classList.remove('hidden');
+   document.getElementById('phaseMessage').textContent=phase===4?'DESAFIO COMPLETO!':'FASE CONCLUÍDA!';
+   document.getElementById('phaseNote').textContent=exercises[phase].note;
+   if(phase===4){reward.classList.remove('hidden');document.getElementById('nextPhase').classList.add('hidden');statusEl.textContent='Você zerou o jogo, Iris! 💖';}
+   else statusEl.textContent='Muito bem! Desbloqueie o próximo exercício.';
+ }
+ setTimeout(()=>{pose=0;draw()},260);
+});
+document.getElementById('nextPhase').addEventListener('click',()=>{
+ if(phase>=4)return;
+ phase++;reps=0;phaseComplete.classList.add('hidden');
+ document.getElementById('train').disabled=false;
+ statusEl.textContent='Nova fase desbloqueada! Bora, Iris! 💜';
+ update();draw();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ reps=0;phase=0;pose=0;totalScore=0;
+ reward.classList.add('hidden');phaseComplete.classList.add('hidden');
+ document.getElementById('nextPhase').classList.remove('hidden');
+ document.getElementById('train').disabled=false;
+ statusEl.textContent='A academia está aberta! Bora começar, Iris?';
+ update();draw();
+});
+draw();update();
+
+// Calendário de dias treinados: salva as datas neste navegador.
+const STORAGE_KEY='iris_laynne_training_days_v1';
+let trainedDays=[];
+try{trainedDays=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(!Array.isArray(trainedDays))trainedDays=[]}catch(e){trainedDays=[]}
+let calendarDate=new Date();
+const monthLabel=document.getElementById('monthLabel');
+const calendarGrid=document.getElementById('calendarGrid');
+const calendarSummary=document.getElementById('calendarSummary');
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function saveTrainingDay(){
+ const today=dateKey(new Date());
+ if(!trainedDays.includes(today)){
+   trainedDays.push(today);
+   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(trainedDays))}catch(e){}
+ }
+ renderCalendar();
+ renderWeekAgenda();
+}
+function toggleTrainingDay(key){
+ if(trainedDays.includes(key))trainedDays=trainedDays.filter(d=>d!==key);
+ else trainedDays.push(key);
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(trainedDays))}catch(e){}
+ renderCalendar();renderWeekAgenda();
+}
+function renderWeekAgenda(){
+ const container=document.getElementById('weekAgenda');
+ if(!container)return;
+ container.innerHTML='';
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const start=new Date(today);start.setDate(today.getDate()-today.getDay());
+ const names=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+ let count=0;
+ for(let i=0;i<7;i++){
+   const d=new Date(start);d.setDate(start.getDate()+i);
+   const key=dateKey(d),done=trainedDays.includes(key);
+   if(done)count++;
+   const item=document.createElement('div');
+   item.className='week-day'+(done?' done':'');
+   const label=document.createElement('span');
+   label.textContent=names[i]+' · '+pad(d.getDate())+'/'+pad(d.getMonth()+1);
+   const btn=document.createElement('button');
+   btn.className=done?'':'secondary';
+   btn.textContent=done?'♥':'Marcar';
+   btn.setAttribute('aria-label',(done?'Desmarcar ':'Marcar ')+names[i]);
+   btn.addEventListener('click',()=>toggleTrainingDay(key));
+   item.append(label,btn);container.appendChild(item);
+ }
+ document.getElementById('weekSummary').textContent=`${count} ${count===1?'dia treinado':'dias treinados'} nesta semana`;
+}
+function renderCalendar(){
+ const year=calendarDate.getFullYear(),month=calendarDate.getMonth();
+ monthLabel.textContent=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(calendarDate).toUpperCase();
+ calendarGrid.innerHTML='';
+ const firstDay=new Date(year,month,1).getDay();
+ const daysInMonth=new Date(year,month+1,0).getDate();
+ for(let i=0;i<firstDay;i++){
+   const blank=document.createElement('div');blank.className='day empty';calendarGrid.appendChild(blank);
+ }
+ let count=0;
+ const today=dateKey(new Date());
+ for(let day=1;day<=daysInMonth;day++){
+   const d=new Date(year,month,day),key=dateKey(d);
+   const trained=trainedDays.includes(key);
+   if(trained)count++;
+   const cell=document.createElement('div');
+   cell.className='day'+(trained?' trained':'')+(key===today?' today':'');
+   cell.textContent=day;
+   if(trained)cell.title='Treino registrado em '+pad(day)+'/'+pad(month+1)+'/'+year;
+   calendarGrid.appendChild(cell);
+ }
+ calendarSummary.textContent=`${count} ${count===1?'dia de treino':'dias de treino'} neste mês`;
+}
+document.getElementById('prevMonth').addEventListener('click',()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()-1,1);renderCalendar()});
+document.getElementById('nextMonth').addEventListener('click',()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+1,1);renderCalendar()});
+renderCalendar();renderWeekAgenda();
+
+</script>
+</body>
+</html>
